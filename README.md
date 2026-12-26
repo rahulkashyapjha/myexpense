@@ -48,3 +48,10 @@ The interface deliberately uses modular HTML/CSS/JavaScript plus Supabase SQL fo
 `node tests.js` — checks calculations and demo create/edit/delete, budget, filters and category logic. Before production: verify signup email, reset, duplicate-email behavior and rate limits; test two distinct accounts and database RLS including blocked status, unauthorized access to admin RPCs, admin metrics and account deletion; verify mobile and desktop. Review production security settings and data retention. 
 
 Reference: Supabase JavaScript CDN installation — https://supabase.com/docs/reference/javascript/installing
+
+## GitHub Pages email confirmation update
+Login, signup and password reset now have an accessible Show/Hide password control. For this specific deployment, set Supabase Authentication → URL Configuration → Site URL to `https://rahulkashyapjha.github.io/myexpense/`. Add both exact allowed Redirect URLs:
+- `https://rahulkashyapjha.github.io/myexpense/` (password recovery and legacy links)
+- `https://rahulkashyapjha.github.io/myexpense/?auth=confirm` (new signup confirmations)
+
+Use the standard confirmation email template with the `{{ .ConfirmationURL }}` link. New successful signup callbacks are validated using the SDK, the temporary session is signed out locally, and users land at `#login`; invalid/expired links display a clear error. Password recovery is separate. Upload updated auth.js, app.js, pages.js, and styles.css to the existing repository. Test with a fresh confirmation email after settings are saved and the site redeployed. Old emails may retain the previous incorrect redirect.
